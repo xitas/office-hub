@@ -3,8 +3,11 @@ permissions, notifications, the dashboard and calendar. Also Urdu time words in 
 import io
 from datetime import date, datetime, time, timedelta
 from decimal import Decimal
+from zoneinfo import ZoneInfo
 
 import pytest
+import time_machine
+from django.conf import settings
 from django.core import mail
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
@@ -24,6 +27,17 @@ pytestmark = pytest.mark.django_db
 REQ = "/api/v1/leave/requests/"
 BAL = "/api/v1/leave/balances/"
 TYPES = "/api/v1/leave/types/"
+
+
+@pytest.fixture(autouse=True)
+def fixed_today():
+    """Leave rules depend on today: balances are per year, a request can't cross into the next year, and leave
+    that has started can only be cancelled by an admin. With the real date, "next Monday plus a few weeks" lands in
+    the next year in late December and the tests failed. Run every test on Wednesday 10 June 2026, 10:00 in the
+    office, so all dates used here (up to about five weeks ahead) stay in one year. The clock keeps ticking."""
+    start = datetime(2026, 6, 10, 10, 0, tzinfo=ZoneInfo(settings.TIME_ZONE))
+    with time_machine.travel(start, tick=True):
+        yield
 
 
 @pytest.fixture
@@ -47,7 +61,7 @@ def unpaid(db):
 
 
 def monday(weeks=1):
-    """A Monday at least a week ahead in this year (or early next year near New Year)."""
+    """A Monday at least a week ahead (in the same year, as today is fixed in June: see fixed_today)."""
     today = office_today()
     d = today + timedelta(days=(7 - today.weekday()) + 7 * (weeks - 1))
     return d

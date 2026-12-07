@@ -4,3 +4,4 @@ pytest-django>=4.9
 pytest-asyncio>=0.23
 pip-audit>=2.7
 pypdf>=6.0  # reading exported PDFs back in tests
+time-machine>=3.6  # a fixed "today" for tests whose rules depend on the date

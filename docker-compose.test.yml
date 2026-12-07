@@ -74,14 +74,9 @@ services:
     entrypoint:
       - sh
       - -c
-      # CVE-2026-106454 (GHSA-8pqf-f4m5-798g), added 2026-10-16: ReDoS in twisted.mail.imap4 (the IMAP
-      # server's wildcardToRegexp) in Twisted 26.4.0, which comes in through Daphne. The app never imports
-      # or runs twisted.mail or any IMAP code (Daphne uses only Twisted's networking, web, logging and TLS),
-      # so it can't be reached here. No fixed Twisted release exists yet: remove this exception and upgrade
-      # Twisted when one is published (see PLAN.md). https://github.com/advisories/GHSA-8pqf-f4m5-798g
       - >-
         pip install -q pip-audit -c requirements.lock &&
-        pip-audit -r requirements.lock --no-deps --disable-pip --ignore-vuln CVE-2026-106454
+        pip-audit -r requirements.lock --no-deps --disable-pip
 
 volumes:
   pip-cache:
