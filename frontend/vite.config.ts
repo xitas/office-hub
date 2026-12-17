@@ -5,11 +5,19 @@ import { defineConfig } from 'vite'
 
 const backend = process.env.VITE_BACKEND_URL ?? 'http://127.0.0.1:8000'
 
+// Windows only: Git Bash starts Node with a lower-case drive letter (e:\code\...) while other paths come back
+// as E:\code\..., so Vite saw the same file under two names, bundled React twice (the app crashed on load) and
+// the dev server kept answering "Outdated Optimize Dep". One spelling everywhere: upper-case drive letters.
+const upperDrive = (p: string) => (process.platform === 'win32' ? p.replace(/^[a-z]:/, (d) => d.toUpperCase()) : p)
+if (process.platform === 'win32' && process.cwd() !== upperDrive(process.cwd())) process.chdir(upperDrive(process.cwd()))
+const projectDir = upperDrive(import.meta.dirname)
+
 // https://vite.dev/config/
 export default defineConfig({
+  root: projectDir,
   plugins: [react(), tailwindcss()],
   resolve: {
-    alias: { '@': path.resolve(import.meta.dirname, './src') },
+    alias: { '@': path.resolve(projectDir, './src') },
   },
   build: {
     rolldownOptions: {

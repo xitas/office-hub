@@ -10,6 +10,10 @@
   Close a window (or press Ctrl+C in it) to stop that process. Redis keeps running in Docker;
   stop it with:  docker compose down
 
+  Run it from PowerShell, not Git Bash: Git Bash starts programs with a lower-case drive letter
+  (e:\code\... instead of E:\code\...), which made Vite see the same files under two names (pages failing
+  with "Outdated Optimize Dep", production builds crashing on load). The windows this script opens are PowerShell.
+
 .EXAMPLE
   .\scripts\dev.ps1
   .\scripts\dev.ps1 -SkipMigrate
