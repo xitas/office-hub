@@ -359,7 +359,7 @@ Collected from the phase sections (which keep their own notes and dates).
 **Running it**
 - Reminders, digests, overdue notices and location removal need Celery Beat and a worker running (every minute to daily, see each phase). Dev runs the channel layer in memory, so `notify()` from a shell or worker needs `REDIS_URL`.
 - Files are stored on the local disk (`MEDIA_ROOT`, and `PRIVATE_MEDIA_ROOT` for attachments, photos and receipts); S3-compatible storage is possible later via `STORAGES`.
-- Dependency audits: no advisory exceptions and no open npm advisories (both closed 2026-12-07, see Open questions). The audit checks the exact pinned versions in `requirements.lock`.
+- Dependency audits: no advisory exceptions and no open npm advisories (both closed 2026-12-07, see Open questions). The audit checks the exact pinned versions in `backend/requirements-lock.txt`.
 
 ## Next: deployment
 

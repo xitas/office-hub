@@ -137,7 +137,7 @@ All screenshots use the demo data from `python manage.py seed_demo`; phone numbe
 cd backend
 python -m venv .venv
 .venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
-pip install -r requirements-dev.txt -c requirements.lock   # the exact versions CI uses; run again after the lock changes
+pip install -r requirements-dev.txt -c requirements-lock.txt   # the exact versions CI uses; run again after the lock changes
 copy .env.example .env          # then fill in DATABASE_URL and FIELD_ENCRYPTION_KEYS (see the comments)
 ```
 
@@ -201,7 +201,7 @@ cd backend; .venv\Scripts\python -m pytest    # fast: in-memory SQLite, no Redis
 cd frontend; npx tsc -b; npm run lint; npm test; npm run build
 ```
 
-- **Same as CI:** `test-ci.ps1` runs `docker-compose.test.yml`, the file the GitHub Actions job uses: the pinned Python image, the packages in `backend\requirements.lock`, PostgreSQL 17 and Redis (throwaway, no host ports), UTC. After changing `requirements*.txt`, run `.\scripts\test-ci.ps1 -Lock` to update the lock file.
+- **Same as CI:** `test-ci.ps1` runs `docker-compose.test.yml`, the file the GitHub Actions job uses: the pinned Python image, the packages in `backend\requirements-lock.txt`, PostgreSQL 17 and Redis (throwaway, no host ports), UTC. After changing `requirements.txt` or `requirements-dev.txt`, run `.\scripts\test-ci.ps1 -Lock` to update the lock file.
 - **Tests never read `backend\.env`:** they use only `config/settings/test.py` and `TEST_DATABASE_URL` / `TEST_REDIS_URL`, so every machine runs them the same way.
 - **Postgres runs:** `test-postgres.ps1` reads the server from `DATABASE_URL` in `backend\.env`. Django creates and drops a temporary `test_office_crm` database, so your data isn't touched. It warns when your Python or packages differ from CI's.
 - **Redis tests:** they use Redis database 15.
@@ -209,9 +209,9 @@ cd frontend; npx tsc -b; npm run lint; npm test; npm run build
 
 ## Dependency updates
 
-- **Audits in CI** (the alarm): `pip-audit` on `backend\requirements.lock` and `npm audit --omit=dev` fail the build when a version we use gets a security advisory.
-- **Dependabot** (`.github/dependabot.yml`) checks weekly (Monday) for pip, npm, GitHub Actions and the Docker images in the compose files. Minor and patch updates come as one pull request per ecosystem; major updates one each; Python stays on 3.13 in the test image until we decide otherwise. Security updates are separate pull requests, as soon as an advisory is published.
-- **Backend lock:** Dependabot updates `.txt` requirement files, so it doesn't touch `backend\requirements.lock`, and GitHub's dependency graph doesn't read it either (it reads `requirements.txt`). Until that changes, a backend advisory shows up as a failing CI audit: upgrade that one package's line in the lock (and its minimum in `requirements.txt`), then run `.\scripts\test-ci.ps1`.
+- **Audits in CI** (the alarm): `pip-audit` on `backend\requirements-lock.txt` and `npm audit --omit=dev` fail the build when a version we use gets a security advisory.
+- **Dependabot** (`.github/dependabot.yml`) checks weekly (Monday) for pip, npm, GitHub Actions and the Docker images in the compose files. Per ecosystem: minor and patch updates in one pull request, majors one each, at most 3 open at a time; security updates as soon as an advisory is published, also grouped into one pull request. `i18next` and `react-i18next` always come together. Held back on purpose (a decision, not a routine update): Django majors (we run 5.2 LTS), `@types/node` majors (CI runs Node 24) and Python 3.14+ in the test image.
+- **Backend lock:** `backend\requirements-lock.txt` pins every package, including indirect ones. Dependabot updates those pins (and raises a minimum in `requirements.txt` only when needed), so CI tests exactly what a pull request proposes. It doesn't re-resolve the whole set: if the CI install fails with a version conflict, check out the branch, run `.\scripts\test-ci.ps1 -Lock`, and push the regenerated lock. GitHub's dependency graph reads only `requirements.txt` (minimums), so the CI `pip-audit` of the lock stays the real check.
 
 ## Translations (English / Urdu)
 

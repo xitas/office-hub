@@ -1,5 +1,5 @@
 # Backend tests exactly as CI runs them. GitHub Actions uses this same file, so passing here means
-# passing in CI: same Python (pinned image), same packages (backend/requirements.lock), same
+# passing in CI: same Python (pinned image), same packages (backend/requirements-lock.txt), same
 # PostgreSQL and Redis, same variables, no backend/.env, UTC clock.
 #
 #   .\scripts\test-ci.ps1                 run everything (extra args go to pytest, e.g. -k chat)
@@ -51,12 +51,12 @@ services:
       - sh
       - -c
       - >-
-        pip install -q -r requirements-dev.txt -c requirements.lock &&
+        pip install -q -r requirements-dev.txt -c requirements-lock.txt &&
         python manage.py makemigrations --check --dry-run --settings=config.settings.test &&
         pytest --create-db -rs -p no:cacheprovider "$$@"
       - tests
 
-  # Dependency audit of backend/requirements.lock: the exact versions the tests run with (every package,
+  # Dependency audit of backend/requirements-lock.txt: the exact versions the tests run with (every package,
   # direct or not, pinned with ==), read as listed (--no-deps --disable-pip: nothing is resolved, so a newer
   # release allowed by requirements.txt can't hide an advisory in a pinned one). CI and .\scripts\test-ci.ps1
   # both run this service, so this is the only place advisory exceptions live. Add one only for an advisory that can't affect
@@ -75,8 +75,8 @@ services:
       - sh
       - -c
       - >-
-        pip install -q pip-audit -c requirements.lock &&
-        pip-audit -r requirements.lock --no-deps --disable-pip
+        pip install -q pip-audit -c requirements-lock.txt &&
+        pip-audit -r requirements-lock.txt --no-deps --disable-pip
 
 volumes:
   pip-cache:
