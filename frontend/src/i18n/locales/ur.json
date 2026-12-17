@@ -37,7 +37,22 @@
     "planning": "ہفتہ وار منصوبہ",
     "vendors": "وینڈر",
     "map": "نقشہ",
-    "errands": "باہر کے کام"
+    "errands": "باہر کے کام",
+    "menu": "مرکزی مینو",
+    "groups": {
+      "clients": "کلائنٹس",
+      "work": "کام کاج",
+      "team": "ٹیم",
+      "office": "دفتر",
+      "field": "فیلڈ",
+      "insights": "تجزیہ",
+      "admin": "انتظامیہ"
+    },
+    "waitingCount_one": "{{count}} آپ کے فیصلے کا منتظر",
+    "waitingCount_other": "{{count}} آپ کے فیصلے کے منتظر",
+    "groupAttention_one": "{{count}} چیز توجہ طلب ہے",
+    "groupAttention_other": "{{count}} چیزیں توجہ طلب ہیں",
+    "moreAttention": "مزید میں کچھ توجہ طلب ہے"
   },
   "common": {
     "save": "محفوظ کریں",

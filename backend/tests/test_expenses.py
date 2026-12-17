@@ -164,6 +164,21 @@ def test_pending_approvals_widget_is_one_query(client_for, people):
     assert approvals.pending(people["ops_manager"]) == [] and approvals.pending(staff) == []
 
 
+def test_menu_badges_count_approvals_per_kind_in_one_query(client_for, people):
+    staff, colleague = people["staff"], people["colleague"]
+    annual = LeaveType.objects.create(name="Annual", days_per_year=Decimal("10"))
+    day = office_today() + timedelta(days=7)
+    LeaveRequest.objects.create(user=staff, leave_type=annual, start_date=day, end_date=day, days=1)
+    for title in ("Fuel", "Taxi"):
+        Expense.objects.create(user=colleague, title=title, category="fuel", amount=Decimal("100"), currency="PKR", spent_on=office_today())
+    with CaptureQueriesContext(connection) as ctx:
+        assert approvals.counts(people["manager"]) == {"leave": 1, "expense": 2}
+    assert len(ctx) == 1
+    assert client_for(people["manager"]).get("/api/v1/dashboard/attention/").data == {"approvals": {"leave": 1, "expense": 2}}
+    assert client_for(staff).get("/api/v1/dashboard/attention/").data == {"approvals": {}}  # decides nothing
+    assert approvals.counts(people["ops_manager"]) == {}  # another department
+
+
 def test_seed_creates_expenses(db):
     from django.core.management import call_command
 

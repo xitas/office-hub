@@ -6,6 +6,8 @@ The sources are combined with UNION ALL, so the widget costs one query however m
 """
 from typing import Callable
 
+from django.core.exceptions import EmptyResultSet
+from django.db import connections
 from django.db.models import CharField, DateField, DateTimeField, DecimalField, F, IntegerField, Value
 from django.db.models.functions import Cast
 
@@ -39,11 +41,32 @@ def columns(qs, kind: str, **values):
     return qs.order_by().annotate(**exprs).values_list(*COLUMNS)
 
 
-def pending(user, limit=8) -> list[dict]:
+def _combined(user):
     parts = [source(user) for source, _formatter in _sources.values()]
     if not parts:
+        return None
+    return parts[0].union(*parts[1:], all=True) if len(parts) > 1 else parts[0]
+
+
+def counts(user) -> dict[str, int]:
+    """How many requests of each kind wait for my decision ({"leave": 2, "expense": 1}; kinds with none are
+    left out), for the badges in the menu. One query: the same UNION as ``pending``, counted per kind."""
+    combined = _combined(user)
+    if combined is None:
+        return {}
+    try:
+        sql, params = combined.query.sql_with_params()
+    except EmptyResultSet:  # nothing this person may decide (every source is .none())
+        return {}
+    with connections[combined.db].cursor() as cursor:
+        cursor.execute(f"SELECT a_kind, COUNT(*) FROM ({sql}) waiting GROUP BY a_kind", params)
+        return {kind: n for kind, n in cursor.fetchall()}
+
+
+def pending(user, limit=8) -> list[dict]:
+    combined = _combined(user)
+    if combined is None:
         return []
-    combined = parts[0].union(*parts[1:], all=True) if len(parts) > 1 else parts[0]
     rows = combined.order_by("a_created", "a_id")[:limit]
     out = []
     for row in rows:

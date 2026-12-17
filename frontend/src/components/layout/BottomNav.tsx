@@ -4,14 +4,16 @@ import { useTranslation } from 'react-i18next'
 import { NavLink } from 'react-router-dom'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { useAuth, useMe } from '@/lib/auth'
-import { visibleNavItems } from '@/lib/modules'
+import { navMenu, visibleNavItems, type NavItem } from '@/lib/modules'
+import { badgeLabel, useNavBadges } from '@/lib/navBadges'
 import { cn } from '@/lib/utils'
 import { useChatUnread } from '@/lib/chat'
+import { AttentionDot, CountBadge } from './NavBadge'
 import { useUnreadCount } from './NotificationBell'
 
 const MAX_PRIMARY = 4
 
-/** Mobile navigation: four primary destinations plus a "More" sheet with everything else. */
+/** Mobile navigation: four primary destinations plus a "More" sheet with everything else, in the sidebar's groups. */
 export function BottomNav() {
   const { t } = useTranslation()
   const me = useMe()
@@ -19,10 +21,31 @@ export function BottomNav() {
   const [moreOpen, setMoreOpen] = useState(false)
   const unread = useUnreadCount()
   const chatUnread = useChatUnread()
+  const count = useNavBadges()
 
   const items = visibleNavItems(me.permissions)
   const primary = items.filter((i) => i.mobilePrimary).slice(0, MAX_PRIMARY)
-  const rest = items.filter((i) => !primary.includes(i))
+  const more = navMenu(items.filter((i) => !primary.includes(i)))
+  const moreAttention = [...more.sections.flatMap((s) => s.items), ...more.top, ...more.bottom].some((i) => count(i) > 0)
+
+  const tile = (item: NavItem) => (
+    <li key={item.key}>
+      <NavLink
+        to={item.path}
+        onClick={() => setMoreOpen(false)}
+        className={({ isActive }) =>
+          cn(
+            'relative flex flex-col items-center gap-1.5 rounded-xl border p-3 text-center text-xs',
+            isActive && 'border-primary text-primary',
+          )
+        }
+      >
+        <item.icon className="size-5" aria-hidden />
+        <span className="line-clamp-2">{t(item.label)}</span>
+        <CountBadge count={count(item)} label={badgeLabel(t, item, count(item))} className="absolute end-1.5 top-1.5" />
+      </NavLink>
+    </li>
+  )
 
   const tabClass = ({ isActive }: { isActive: boolean }) =>
     cn(
@@ -57,7 +80,10 @@ export function BottomNav() {
             className="flex flex-1 flex-col items-center justify-center gap-0.5 text-[11px] text-muted-foreground"
             onClick={() => setMoreOpen(true)}
           >
-            <Menu className="size-5" />
+            <span className="relative">
+              <Menu className="size-5" />
+              {moreAttention && <AttentionDot label={t('nav.moreAttention')} className="ring-chrome" />}
+            </span>
             <span>{t('nav.more')}</span>
           </button>
         </div>
@@ -68,24 +94,19 @@ export function BottomNav() {
           <SheetHeader>
             <SheetTitle>{t('nav.more')}</SheetTitle>
           </SheetHeader>
-          <ul className="grid grid-cols-3 gap-2 px-4 pb-4">
-            {rest.map((item) => (
-              <li key={item.key}>
-                <NavLink
-                  to={item.path}
-                  onClick={() => setMoreOpen(false)}
-                  className={({ isActive }) =>
-                    cn(
-                      'flex flex-col items-center gap-1.5 rounded-xl border p-3 text-center text-xs',
-                      isActive && 'border-primary text-primary',
-                    )
-                  }
-                >
-                  <item.icon className="size-5" />
-                  <span className="line-clamp-2">{t(item.label)}</span>
-                </NavLink>
-              </li>
+          <div className="min-h-0 space-y-4 overflow-y-auto px-4 pb-4" data-testid="more-menu">
+            {more.top.length > 0 && <ul className="grid grid-cols-3 gap-2">{more.top.map(tile)}</ul>}
+            {more.sections.map(({ group, items: groupItems }) => (
+              <section key={group.key} aria-labelledby={`more-${group.key}`} data-testid={`more-group-${group.key}`}>
+                <h3 id={`more-${group.key}`} className="mb-2 flex items-center gap-2 text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                  <group.icon className="size-4" aria-hidden />
+                  {t(group.label)}
+                </h3>
+                <ul className="grid grid-cols-3 gap-2">{groupItems.map(tile)}</ul>
+              </section>
             ))}
+          <ul className="grid grid-cols-3 gap-2 border-t pt-4">
+            {more.bottom.map(tile)}
             <li>
               <button
                 type="button"
@@ -97,6 +118,7 @@ export function BottomNav() {
               </button>
             </li>
           </ul>
+          </div>
         </SheetContent>
       </Sheet>
     </>
