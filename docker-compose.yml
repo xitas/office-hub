@@ -25,7 +25,7 @@ services:
   mailpit:
     # Development mail catcher: the app sends to SMTP port 1026 (EMAIL_URL), nothing leaves the machine.
     # Ports 1026/8026 (not the usual 1025/8025) so it can run next to other projects' Mailpit.
-    image: axllent/mailpit:v1.27
+    image: axllent/mailpit:v1.35
     ports:
       - "127.0.0.1:1026:1025" # SMTP
       - "127.0.0.1:8026:8025" # web inbox

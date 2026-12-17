@@ -32,7 +32,7 @@ services:
       retries: 30
 
   tests:
-    image: python:3.13.16-slim
+    image: python:3.13.18-slim
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
@@ -62,7 +62,7 @@ services:
   # both run this service, so this is the only place advisory exceptions live. Add one only for an advisory that can't affect
   # this app and has no fixed release, with the reason, the date and a link, and remove it once fixed.
   audit:
-    image: python:3.13.16-slim
+    image: python:3.13.18-slim
     working_dir: /app/backend
     volumes:
       - .:/app
