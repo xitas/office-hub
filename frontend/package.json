@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "review": "node scripts/visual-review.mjs"
+    "review": "node scripts/visual-review.mjs",
+    "test": "node --test scripts/*.test.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",

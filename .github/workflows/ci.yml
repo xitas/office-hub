@@ -49,6 +49,8 @@ jobs:
         run: npx tsc -b
       - name: Lint
         run: npm run lint
+      - name: Tests (menu per role)
+        run: npm test
       - name: Build
         run: npm run build
       - name: Dependency audit (production dependencies)

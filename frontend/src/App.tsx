@@ -1,5 +1,5 @@
 import { DirectionProvider } from '@base-ui/react/direction-provider'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { MutationCache, QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useEffect, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RouterProvider } from 'react-router-dom'
@@ -9,9 +9,14 @@ import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { isRtl } from '@/i18n'
 import { AuthProvider } from '@/lib/auth'
+import { ATTENTION_KEY } from '@/lib/navBadges'
 import { router } from '@/routes'
 
 const queryClient = new QueryClient({
+  // After any change (approving, rejecting, cancelling, a new request…), recount the menu's badges.
+  mutationCache: new MutationCache({
+    onSuccess: () => void queryClient.invalidateQueries({ queryKey: ATTENTION_KEY }),
+  }),
   defaultOptions: {
     queries: {
       staleTime: 30_000,

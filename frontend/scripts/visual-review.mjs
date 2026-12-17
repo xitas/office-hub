@@ -8,6 +8,7 @@
  *
  *   node scripts/visual-review.mjs                 # everything
  *   node scripts/visual-review.mjs --only=admin    # one role (admin|manager|staff|public)
+ *   node scripts/visual-review.mjs --menu          # only the sidebar and the phone's More menu (checks each role's groups)
  *
  * Output: ../review-screenshots/<viewport>/<theme>-<lang>/<role>-<page>.png and report.json
  */
@@ -652,6 +653,81 @@ async function cacheTiles(ctx) {
 
 // ---------------------------------------------------------------- main
 // The run only looks at tasks; this checks it never changed one.
+// ---------------------------------------------------------------- the menu only (--menu)
+const MENU_GROUPS = {
+  staff: ['clients', 'work', 'team', 'office', 'field'],
+  manager: ['clients', 'work', 'team', 'office', 'field', 'insights'],
+  admin: ['clients', 'work', 'team', 'office', 'field', 'insights', 'admin'],
+}
+
+/** Sidebar (groups open and closed, remembered, icons-only flyout) and the phone's More menu for one role. */
+async function menuPages(browser, role, vpName, vp) {
+  const email = ROLES[role]
+  const token = await apiLogin(email)
+  const ctx = await browser.newContext(vp)
+  const page = await ctx.newPage()
+  watchConsole(page, `menu/${role}/${vpName}`)
+  const problem = (where, text) => report.issues.push({ file: `menu/${vpName}/${where}`, problems: [text] })
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
+
+  await page.goto(`${BASE}/login`)
+  await page.fill('#email', email)
+  await page.fill('#password', PASSWORD)
+  await page.click('button[type=submit]')
+  await page.waitForURL(`${BASE}/`)
+
+  for (const theme of THEMES) {
+    for (const lang of LANGS) {
+      await call(token, 'PATCH', '/auth/me/', { theme, language: lang })
+      const where = `${theme}-${lang}/${role}`
+      const dir = path.join(OUT, 'menu', vpName, `${theme}-${lang}`)
+      const s = (name) => shot(page, dir, `${role}-${name}`, { fullPage: false, expect: { theme } })
+      await page.evaluate(() => {
+        for (const k of Object.keys(localStorage)) if (k.startsWith('crm.nav.groups') || k === 'crm.sidebar.collapsed') localStorage.removeItem(k)
+      })
+      await page.goto(`${BASE}/leave`) // a page in the Team group
+      await page.waitForSelector('main')
+
+      if (vpName === 'phone') {
+        await page.getByRole('button', { name: /^(More|مزید)$/ }).click()
+        await page.waitForSelector('[data-testid=more-menu]')
+        const groups = await page.$$eval('[data-testid^=more-group-]', (els) => els.map((e) => e.dataset.testid.replace('more-group-', '')))
+        if (!same(groups, MENU_GROUPS[role])) problem(where, `More groups ${groups.join(',')} (expected ${MENU_GROUPS[role].join(',')})`)
+        await s('more')
+        await page.keyboard.press('Escape')
+        continue
+      }
+
+      const nav = page.locator('[data-testid=sidebar-nav]')
+      const headers = () => nav.locator('[data-testid^=nav-group-] > button[aria-expanded]')
+      const groups = await nav.locator('[data-testid^=nav-group-]').evaluateAll((els) => els.map((e) => e.dataset.testid.replace('nav-group-', '')))
+      if (!same(groups, MENU_GROUPS[role])) problem(where, `sidebar groups ${groups.join(',')} (expected ${MENU_GROUPS[role].join(',')})`)
+      const openNow = await headers().evaluateAll((els) => els.filter((e) => e.getAttribute('aria-expanded') === 'true').map((e) => e.closest('[data-testid]').dataset.testid))
+      if (!same(openNow, ['nav-group-team'])) problem(where, `open at first: ${openNow.join(',')} (expected only the current page's group, team)`)
+      await s('sidebar')
+
+      // Open every group with the keyboard-reachable buttons; it must survive a reload.
+      for (const button of await headers().all()) if ((await button.getAttribute('aria-expanded')) === 'false') await button.click()
+      await s('sidebar-all-open')
+      await page.reload()
+      await page.waitForSelector('main')
+      const stillOpen = await headers().evaluateAll((els) => els.every((e) => e.getAttribute('aria-expanded') === 'true'))
+      if (!stillOpen) problem(where, 'open groups were not remembered after a reload')
+
+      // Icons only: one icon per group, its items in a flyout.
+      await page.getByRole('button', { name: /Collapse sidebar|سائیڈ بار چھوٹا کریں/ }).click()
+      await nav.locator('[data-testid=nav-group-team]').click()
+      await page.waitForSelector('[data-slot=popover-content]')
+      const flyout = await page.locator('[data-slot=popover-content] a').allInnerTexts()
+      if (flyout.length !== 5) problem(where, `Team flyout has ${flyout.length} items (expected 5)`)
+      await s('sidebar-icons-flyout')
+      await page.keyboard.press('Escape')
+      await page.getByRole('button', { name: /Expand sidebar|سائیڈ بار بڑا کریں/ }).click()
+    }
+  }
+  await ctx.close()
+}
+
 const taskState = async () => {
   const token = await apiLogin(ROLES.admin)
   const tasks = (await (await call(token, 'GET', '/tasks/?page_size=500')).json()).results
@@ -660,8 +736,16 @@ const taskState = async () => {
 const tasksBefore = await taskState()
 const browser = await chromium.launch({ channel: 'chrome' })
 try {
-  const data = await prepareData()
-  for (const [vpName, vp] of Object.entries(VIEWPORTS)) {
+  if (process.argv.includes('--menu')) {
+    for (const [vpName, vp] of Object.entries(VIEWPORTS))
+      for (const role of Object.keys(ROLES)) {
+        if (ONLY && ONLY !== role) continue
+        await menuPages(browser, role, vpName, vp)
+        console.log(`done menu ${role} ${vpName}`)
+      }
+  }
+  const data = process.argv.includes('--menu') ? null : await prepareData()
+  for (const [vpName, vp] of process.argv.includes('--menu') ? [] : Object.entries(VIEWPORTS)) {
     if (!ONLY || ONLY === 'public') await publicPages(browser, vpName, vp)
     for (const role of Object.keys(ROLES)) {
       if (ONLY && ONLY !== role) continue

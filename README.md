@@ -10,6 +10,8 @@ A CRM for small-to-mid-sized offices, built with a Django REST API and a React f
 - Docker Desktop, to run Redis locally (Redis has no native Windows build). Redis is used by background jobs (Celery), live updates (Channels), rate limiting and WebSocket tickets. Without it the app still runs, with in-process fallbacks.
 - Google Chrome (only for `npm run review`)
 
+**Use PowerShell on Windows** (Windows Terminal, or VS Code's terminal set to PowerShell) for every command in this README, including the scripts in `scripts\`. Git Bash starts programs with a lower-case drive letter (`e:\code\…` instead of `E:\code\…`); Vite then saw the same files under two names, the dev server answered "Outdated Optimize Dep" and production builds crashed on load. `vite.config.ts` now corrects the drive letter, but PowerShell is the setup that is tested.
+
 ## First-time setup
 
 **Backend**
@@ -18,7 +20,7 @@ A CRM for small-to-mid-sized offices, built with a Django REST API and a React f
 cd backend
 python -m venv .venv
 .venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
-pip install -r requirements-dev.txt
+pip install -r requirements-dev.txt -c requirements.lock   # the exact versions CI uses; run again after the lock changes
 copy .env.example .env          # then fill in DATABASE_URL and FIELD_ENCRYPTION_KEYS (see the comments)
 ```
 
@@ -45,13 +47,13 @@ npm install
 
 ## Running everything (Windows)
 
-One command starts Redis (Docker), applies migrations, and opens a window each for Django, the Celery worker, Celery Beat and the frontend:
+One command, from PowerShell (not Git Bash), starts Redis (Docker), applies migrations, and opens a window each for Django, the Celery worker, Celery Beat and the frontend:
 
 ```powershell
 .\scripts\dev.ps1               # add -SkipMigrate to skip migrations
 ```
 
-Or start each part yourself, each in its own terminal:
+Or start each part yourself, each in its own PowerShell terminal:
 
 | What | Command (from the folder shown) |
 |---|---|
@@ -79,14 +81,20 @@ Notes:
 cd backend; .venv\Scripts\python -m pytest    # fast: in-memory SQLite, no Redis needed (Celery runs inline)
 .\scripts\test-postgres.ps1                   # full suite on PostgreSQL, plus Redis tests if the container runs
 .\scripts\test-ci.ps1                         # exactly as CI runs it (Docker); use before pushing
-cd frontend; npx tsc -b; npm run lint; npm run build
+cd frontend; npx tsc -b; npm run lint; npm test; npm run build
 ```
 
 - **Same as CI:** `test-ci.ps1` runs `docker-compose.test.yml`, the file the GitHub Actions job uses: the pinned Python image, the packages in `backend\requirements.lock`, PostgreSQL 17 and Redis (throwaway, no host ports), UTC. After changing `requirements*.txt`, run `.\scripts\test-ci.ps1 -Lock` to update the lock file.
 - **Tests never read `backend\.env`:** they use only `config/settings/test.py` and `TEST_DATABASE_URL` / `TEST_REDIS_URL`, so every machine runs them the same way.
 - **Postgres runs:** `test-postgres.ps1` reads the server from `DATABASE_URL` in `backend\.env`. Django creates and drops a temporary `test_office_crm` database, so your data isn't touched. It warns when your Python or packages differ from CI's.
 - **Redis tests:** they use Redis database 15.
-- **CI:** GitHub Actions (`.github/workflows/ci.yml`) runs the backend tests (via `docker-compose.test.yml`) plus the frontend type-check, lint, build and dependency audits, on every push and pull request.
+- **CI:** GitHub Actions (`.github/workflows/ci.yml`) runs the backend tests (via `docker-compose.test.yml`) plus the frontend type-check, lint, tests, build and dependency audits, on every push and pull request.
+
+## Dependency updates
+
+- **Audits in CI** (the alarm): `pip-audit` on `backend\requirements.lock` and `npm audit --omit=dev` fail the build when a version we use gets a security advisory.
+- **Dependabot** (`.github/dependabot.yml`) checks weekly (Monday) for pip, npm, GitHub Actions and the Docker images in the compose files. Minor and patch updates come as one pull request per ecosystem; major updates one each; Python stays on 3.13 in the test image until we decide otherwise. Security updates are separate pull requests, as soon as an advisory is published.
+- **Backend lock:** Dependabot updates `.txt` requirement files, so it doesn't touch `backend\requirements.lock`, and GitHub's dependency graph doesn't read it either (it reads `requirements.txt`). Until that changes, a backend advisory shows up as a failing CI audit: upgrade that one package's line in the lock (and its minimum in `requirements.txt`), then run `.\scripts\test-ci.ps1`.
 
 ## Translations (English / Urdu)
 

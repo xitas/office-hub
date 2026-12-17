@@ -37,7 +37,22 @@
     "planning": "Weekly plan",
     "vendors": "Vendors",
     "map": "Map",
-    "errands": "Errands"
+    "errands": "Errands",
+    "menu": "Main menu",
+    "groups": {
+      "clients": "Clients",
+      "work": "Work",
+      "team": "Team",
+      "office": "Office",
+      "field": "Field",
+      "insights": "Insights",
+      "admin": "Admin"
+    },
+    "waitingCount_one": "{{count}} waiting for your decision",
+    "waitingCount_other": "{{count}} waiting for your decision",
+    "groupAttention_one": "{{count}} item needs attention",
+    "groupAttention_other": "{{count}} items need attention",
+    "moreAttention": "Something in More needs attention"
   },
   "common": {
     "save": "Save",
