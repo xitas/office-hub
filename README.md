@@ -1,6 +1,123 @@
 # Office CRM
 
+**Clients, tasks, team chat, bookings and field work for a small office, in one app, in English and Urdu.**
+
+<a href="docs/screenshots/dashboard.png"><img src="docs/screenshots/dashboard.png" alt="Dashboard: attendance, low stock, weekly goals, visits, errands and approvals at a glance" width="100%"></a>
+
+[![CI](https://github.com/xitas/office-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/xitas/office-hub/actions/workflows/ci.yml)
+![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
+![Django 5.2](https://img.shields.io/badge/Django-5.2_LTS-092E20?logo=django&logoColor=white)
+![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+
 A CRM for small-to-mid-sized offices, built with a Django REST API and a React frontend. The feature roadmap and progress tracker are in [PLAN.md](PLAN.md).
+
+## Contents
+
+- [Features](#features)
+- [Screenshots](#screenshots)
+- [Prerequisites](#prerequisites)
+- [First-time setup](#first-time-setup)
+- [Running everything (Windows)](#running-everything-windows)
+- [Background jobs](#background-jobs)
+- [Tests](#tests)
+- [Dependency updates](#dependency-updates)
+- [Translations (English / Urdu)](#translations-english--urdu)
+- [Visual review](#visual-review)
+- [Security notes](#security-notes)
+- [Adding a module](#adding-a-module)
+
+## Features
+
+Grouped as in the app's menu. Every page works in light and dark mode, in English and in Urdu (right to left), on desktop and on phones. Each role (admin, manager, staff) sees only what it is allowed to.
+
+**Clients**
+- **Contacts and companies:** people and organisations you work with, with tags, owners, import and CSV export.
+- **Lead pipeline:** a board from first touch to won or lost, with "no contact in N days" warnings.
+- **Communication log:** every call, meeting, email, WhatsApp message and note with clients and vendors.
+- **Templates:** ready-made quotations, reminders and thank-you notes, filled in for each contact (English and Urdu).
+
+**Work**
+- **Tasks:** list, board (drag between columns) and calendar views, with checklists, comments, @mentions, files and repeats.
+- **Calendar:** meetings, office events, holidays, task deadlines, bookings, leave and visits in one place.
+- **Weekly plan:** each team's goals for the week and how far they've got.
+
+**Team**
+- **Chat:** channels and direct messages, live, with mentions, files and message search.
+- **Announcements:** news for the office or a department, pinned posts and read receipts.
+- **Team directory:** find colleagues and get in touch.
+- **Attendance:** check in and out, and see who is in today.
+- **Leave:** balances, requests and approvals, and who is off.
+
+**Office**
+- **Bookings:** rooms, projectors and vehicles on a timeline, with approvals where needed.
+- **Rooms and resources:** what can be booked, by whom.
+- **Supplies:** stock levels, low-stock alerts and purchase requests.
+- **Expenses:** claims with receipts, and manager approval.
+
+**Field**
+- **Field visits:** who goes where and when, with check-ins and visit reports.
+- **Map:** visits, check-ins, clients and vendors on an OpenStreetMap map.
+- **Errands:** couriers, pickups, deliveries and bank visits, with proof photos.
+- **Vendors:** local suppliers and service people, with ratings and logged calls.
+
+**Insights**
+- **Reports:** task completion, overdue tasks, client interactions, lead pipeline, field visits, errands and attendance, exported to PDF or Excel.
+
+**Admin**
+- **Users and departments:** accounts, roles, departments and managers.
+- **Organisation settings:** currency, time zone, date and time formats, office hours, working days and attendance rules.
+- **System status and audit log:** health of the database, background jobs and live updates, and who changed what, and when.
+
+Also: global search (<kbd>Ctrl</kbd>+<kbd>K</kbd>), quick add, notifications, two-factor sign-in, and badges in the menu for things waiting on you.
+
+## Screenshots
+
+All screenshots use the demo data from `python manage.py seed_demo`; phone numbers and e-mail addresses are blanked out.
+
+<table>
+  <tr>
+    <td width="50%"><a href="docs/screenshots/dashboard.png"><img src="docs/screenshots/dashboard.png" alt="Dashboard in light mode"></a><br><sub><b>Dashboard</b>, light mode</sub></td>
+    <td width="50%"><a href="docs/screenshots/dashboard-dark.png"><img src="docs/screenshots/dashboard-dark.png" alt="Dashboard in dark mode"></a><br><sub><b>Dashboard</b>, dark mode</sub></td>
+  </tr>
+  <tr>
+    <td><a href="docs/screenshots/contacts.png"><img src="docs/screenshots/contacts.png" alt="Contacts list with status, city, tags and owner"></a><br><sub><b>Contacts</b>, with filters by status, company, city, tag and owner</sub></td>
+    <td><a href="docs/screenshots/pipeline.png"><img src="docs/screenshots/pipeline.png" alt="Lead pipeline board"></a><br><sub><b>Lead pipeline</b> board, from new to won or lost</sub></td>
+  </tr>
+  <tr>
+    <td><a href="docs/screenshots/task.png"><img src="docs/screenshots/task.png" alt="Task with checklist and comments"></a><br><sub>A <b>task</b> with its checklist and comments</sub></td>
+    <td><a href="docs/screenshots/task-board.png"><img src="docs/screenshots/task-board.png" alt="Task board"></a><br><sub><b>Task board</b>: drag a card to change its status</sub></td>
+  </tr>
+  <tr>
+    <td><a href="docs/screenshots/chat.png"><img src="docs/screenshots/chat.png" alt="Team chat channel"></a><br><sub><b>Chat</b>: channels and direct messages</sub></td>
+    <td><a href="docs/screenshots/map.png"><img src="docs/screenshots/map.png" alt="Field visits map"></a><br><sub><b>Map</b> of this week's field visits, clients and vendors</sub></td>
+  </tr>
+  <tr>
+    <td><a href="docs/screenshots/bookings.png"><img src="docs/screenshots/bookings.png" alt="Bookings timeline for rooms, projector and vehicle"></a><br><sub><b>Bookings</b>: rooms, projector and car on one timeline</sub></td>
+    <td><a href="docs/screenshots/calendar.png"><img src="docs/screenshots/calendar.png" alt="Office calendar week view"></a><br><sub>Office <b>calendar</b>: meetings, deadlines and bookings</sub></td>
+  </tr>
+  <tr>
+    <td><a href="docs/screenshots/report.png"><img src="docs/screenshots/report.png" alt="Field visits report"></a><br><sub>A <b>report</b> (field visits) with PDF and Excel export</sub></td>
+    <td><a href="docs/screenshots/report-pdf.png"><img src="docs/screenshots/report-pdf.png" alt="The same report exported as PDF"></a><br><sub>The same report as a <b>PDF</b></sub></td>
+  </tr>
+  <tr>
+    <td><a href="docs/screenshots/urdu-dashboard.png"><img src="docs/screenshots/urdu-dashboard.png" alt="Dashboard in Urdu, right to left"></a><br><sub><b>Urdu</b>: the whole app switches to right to left</sub></td>
+    <td><a href="docs/screenshots/urdu-announcement.png"><img src="docs/screenshots/urdu-announcement.png" alt="An announcement written in Urdu"></a><br><sub>An <b>announcement</b> written in Urdu, with read receipts</sub></td>
+  </tr>
+</table>
+
+**On phones**
+
+<table>
+  <tr>
+    <td width="33%"><a href="docs/screenshots/phone-dashboard.png"><img src="docs/screenshots/phone-dashboard.png" alt="Dashboard on a phone"></a><br><sub><b>Dashboard</b></sub></td>
+    <td width="33%"><a href="docs/screenshots/phone-task.png"><img src="docs/screenshots/phone-task.png" alt="A task on a phone"></a><br><sub>A <b>task</b> and its checklist</sub></td>
+    <td width="33%"><a href="docs/screenshots/phone-menu.png"><img src="docs/screenshots/phone-menu.png" alt="The More menu on a phone, grouped by area"></a><br><sub>The <b>More</b> menu, grouped by area</sub></td>
+  </tr>
+</table>
+
+**Creating a task and moving it on the board**
+
+<img src="docs/screenshots/task-flow.gif" alt="Creating a task, then dragging it from To do to In progress" width="100%">
 
 ## Prerequisites
 
