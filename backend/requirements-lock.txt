@@ -1,5 +1,5 @@
-# Exact versions the tests run with, in CI and locally (pip install -r requirements-dev.txt -c requirements.lock).
-# Regenerate after changing requirements*.txt:  .\scripts\test-ci.ps1 -Lock
+# Exact versions the tests run with, in CI and locally (pip install -r requirements-dev.txt -c requirements-lock.txt).
+# Regenerate after changing requirements.txt or requirements-dev.txt:  .\scripts\test-ci.ps1 -Lock
 amqp==5.4.1
 asgiref==3.12.1
 attrs==26.1.0

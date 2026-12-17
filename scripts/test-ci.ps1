@@ -5,12 +5,12 @@
 
 .DESCRIPTION
   Same containers as the GitHub Actions job: the pinned Python image, the packages in
-  backend\requirements.lock, PostgreSQL 17 and Redis (throwaway, no host ports), no backend\.env,
+  backend\requirements-lock.txt, PostgreSQL 17 and Redis (throwaway, no host ports), no backend\.env,
   UTC clock. Then the dependency audit (the compose "audit" service, which holds the documented advisory
   exceptions). Needs Docker Desktop. The first run downloads the images and packages; later runs reuse them.
 
 .PARAMETER Lock
-  Regenerate backend\requirements.lock from requirements*.txt inside the same image (after changing them).
+  Regenerate backend\requirements-lock.txt from requirements.txt + requirements-dev.txt inside the same image (after changing them).
 
 .EXAMPLE
   .\scripts\test-ci.ps1
@@ -29,12 +29,12 @@ if ($LASTEXITCODE -ne 0) { throw 'Docker is not running. Start Docker Desktop fi
 try {
     if ($Lock) {
         $header = @(
-            '# Exact versions the tests run with, in CI and locally (pip install -r requirements-dev.txt -c requirements.lock).',
-            '# Regenerate after changing requirements*.txt:  .\scripts\test-ci.ps1 -Lock'
+            '# Exact versions the tests run with, in CI and locally (pip install -r requirements-dev.txt -c requirements-lock.txt).',
+            '# Regenerate after changing requirements.txt or requirements-dev.txt:  .\scripts\test-ci.ps1 -Lock'
         )
         $frozen = docker compose -f $compose run --rm --no-deps --entrypoint sh tests -c 'pip install -q -r requirements-dev.txt && pip freeze'
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-        $lockFile = Join-Path $root 'backend\requirements.lock'
+        $lockFile = Join-Path $root 'backend\requirements-lock.txt'
         [IO.File]::WriteAllLines($lockFile, [string[]]($header + ($frozen | Where-Object { $_ -match '==' })))
         Write-Host "Updated $lockFile" -ForegroundColor Green
         exit 0

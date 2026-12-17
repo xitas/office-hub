@@ -14,7 +14,7 @@ permissions:
 jobs:
   backend:
     # Runs docker-compose.test.yml: the same containers as .\scripts\test-ci.ps1 on a developer machine
-    # (pinned Python image, backend/requirements.lock, PostgreSQL 17, Redis, no backend/.env).
+    # (pinned Python image, backend/requirements-lock.txt, PostgreSQL 17, Redis, no backend/.env).
     name: Backend tests (PostgreSQL 17 + Redis)
     runs-on: ubuntu-latest
     timeout-minutes: 20  # a hung test fails the job instead of running for hours

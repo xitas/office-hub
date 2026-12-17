@@ -1,23 +1,33 @@
-# Dependabot: weekly version updates, minor and patch grouped into one pull request per ecosystem; major
-# updates come one pull request each. Security updates are separate and come as soon as an advisory is
-# published (switched on in the repository settings, not here); leave "Grouped security updates" off to
-# keep them one pull request each.
+# Dependabot, per ecosystem:
+#   - version updates weekly (Monday): minor and patch together in one pull request, majors one each;
+#     at most 3 version-update pull requests open at a time;
+#   - security updates as soon as an advisory is published, grouped into one pull request
+#     (GitHub keeps its own limit for those: 10 open at a time, not changed by open-pull-requests-limit).
+# Groups are matched in order: a dependency goes into the first group that fits.
 version: 2
 updates:
-  # Backend. Dependabot reads the .txt files: requirements.txt and requirements-dev.txt only set minimum
-  # versions, and requirements.lock (the exact versions CI tests) is not a .txt file, so it can't update the
-  # lock yet. "increase-if-necessary" keeps it from raising minimums that change nothing installed.
-  # The real check for the lock is the pip-audit step in CI. See README, "Dependency updates".
+  # Backend. requirements.txt / requirements-dev.txt set minimums; requirements-lock.txt pins every package
+  # (also the indirect ones) to the version CI tests. Dependabot updates the pins in the lock, and raises a
+  # minimum only when the new version needs it. It doesn't re-resolve the whole set: if a new version
+  # needs a newer indirect package, the CI install fails; then run .\scripts\test-ci.ps1 -Lock on that branch.
   - package-ecosystem: "pip"
     directory: "/backend"
     schedule:
       interval: "weekly"
       day: "monday"
       timezone: "Asia/Karachi"
+    open-pull-requests-limit: 3
     versioning-strategy: "increase-if-necessary"
     commit-message:
       prefix: "chore(deps)"
+    ignore:
+      # Django 5.2 is the LTS release we run; moving to 6.x is a planned upgrade, not a routine one.
+      - dependency-name: "django"
+        update-types: ["version-update:semver-major"]
     groups:
+      backend-security:
+        applies-to: security-updates
+        patterns: ["*"]
       backend-minor-and-patch:
         applies-to: version-updates
         update-types: ["minor", "patch"]
@@ -29,9 +39,21 @@ updates:
       interval: "weekly"
       day: "monday"
       timezone: "Asia/Karachi"
+    open-pull-requests-limit: 3
     commit-message:
       prefix: "chore(deps)"
+    ignore:
+      # Types follow the Node version CI runs (24); a new Node major is a decision, not a routine update.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
+      frontend-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      # react-i18next needs the matching i18next major: always update the two together.
+      i18n:
+        applies-to: version-updates
+        patterns: ["i18next", "react-i18next"]
       frontend-minor-and-patch:
         applies-to: version-updates
         update-types: ["minor", "patch"]
@@ -43,9 +65,13 @@ updates:
       interval: "weekly"
       day: "monday"
       timezone: "Asia/Karachi"
+    open-pull-requests-limit: 3
     commit-message:
       prefix: "chore(ci)"
     groups:
+      actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
       actions-minor-and-patch:
         applies-to: version-updates
         update-types: ["minor", "patch"]
@@ -58,6 +84,7 @@ updates:
       interval: "weekly"
       day: "monday"
       timezone: "Asia/Karachi"
+    open-pull-requests-limit: 3
     commit-message:
       prefix: "chore(deps)"
     ignore:
@@ -65,6 +92,9 @@ updates:
       - dependency-name: "python"
         update-types: ["version-update:semver-minor", "version-update:semver-major"]
     groups:
+      images-security:
+        applies-to: security-updates
+        patterns: ["*"]
       images-minor-and-patch:
         applies-to: version-updates
         update-types: ["minor", "patch"]

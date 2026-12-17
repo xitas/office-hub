@@ -6,7 +6,7 @@
   The quick native run. It uses the same test settings as CI: TEST_DATABASE_URL and TEST_REDIS_URL only
   (tests never read backend\.env), the same pytest options, and Redis database 15.
   It warns when your Python or packages differ from CI's (the image in docker-compose.test.yml and
-  backend\requirements.lock). For an exact CI run, use .\scripts\test-ci.ps1.
+  backend\requirements-lock.txt). For an exact CI run, use .\scripts\test-ci.ps1.
 
   DATABASE_URL in backend\.env gives the server; Django creates and drops a temporary "test_<name>"
   database, so your data is untouched (the DB user needs CREATEDB).
@@ -43,7 +43,7 @@ if ($ciImage -and $localPython -ne $ciImage) {
     Write-Host "Note: local Python $localPython, CI uses $ciImage. For an exact CI run: .\scripts\test-ci.ps1" -ForegroundColor Yellow
 }
 $locked = @{}
-Get-Content (Join-Path $backend 'requirements.lock') | Where-Object { $_ -match '^([^#=]+)==(.+)$' } | ForEach-Object {
+Get-Content (Join-Path $backend 'requirements-lock.txt') | Where-Object { $_ -match '^([^#=]+)==(.+)$' } | ForEach-Object {
     $locked[$Matches[1].ToLower().Replace('_', '-')] = $Matches[2].Trim()
 }
 $drift = & $python -m pip freeze 2>$null | Where-Object { $_ -match '^([^=]+)==(.+)$' } | ForEach-Object {
@@ -51,8 +51,8 @@ $drift = & $python -m pip freeze 2>$null | Where-Object { $_ -match '^([^=]+)==(
     if ($locked.ContainsKey($name) -and $locked[$name] -ne $Matches[2].Trim()) { "$name $($Matches[2].Trim()) (CI: $($locked[$name]))" }
 }
 if ($drift) {
-    Write-Host "Note: packages differ from requirements.lock: $($drift -join ', ')" -ForegroundColor Yellow
-    Write-Host '      Match CI with: backend\.venv\Scripts\pip install -r backend\requirements-dev.txt -c backend\requirements.lock' -ForegroundColor Yellow
+    Write-Host "Note: packages differ from requirements-lock.txt: $($drift -join ', ')" -ForegroundColor Yellow
+    Write-Host '      Match CI with: backend\.venv\Scripts\pip install -r backend\requirements-dev.txt -c backend\requirements-lock.txt' -ForegroundColor Yellow
 }
 
 Push-Location $backend
