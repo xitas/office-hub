@@ -32,6 +32,7 @@ import { cn } from '@/lib/utils'
 import { BookingDetails, StatusBadge } from './BookingDetails'
 import { BookingDialog, type BookingDraft } from './BookingDialog'
 import { Timeline, type TimelineRow } from './Timeline'
+import type { TFunction } from 'i18next'
 
 function useNowMinutes(tz: string) {
   const [now, setNow] = useState(() => new Date())
@@ -200,7 +201,7 @@ function weekdayLabel(date: string, language: string) {
   return new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`))
 }
 
-function describe(r: Resource, t: (key: string, o?: Record<string, unknown>) => string) {
+function describe(r: Resource, t: TFunction) {
   const bits = [t(`resources.types.${r.type}`)]
   if (r.capacity) bits.push(t('resources.seats', { count: r.capacity }))
   if (r.needs_approval) bits.push(t('resources.needsApproval'))

@@ -1,4 +1,5 @@
 import { previewOf, type ChatMessage } from '@/lib/chat'
+import type { TFunction } from 'i18next'
 
 export { plainText } from '@/lib/chat'
 
@@ -6,6 +7,6 @@ export { plainText } from '@/lib/chat'
 export const BIDI_TEXT = '[unicode-bidi:plaintext] ltr:text-left rtl:text-right'
 
 /** One line for screen readers when a message arrives. */
-export function announce(m: ChatMessage, t: (k: string, o?: Record<string, unknown>) => string) {
+export function announce(m: ChatMessage, t: TFunction) {
   return t('chat.announce', { name: m.author?.full_name ?? t('chat.someone'), text: previewOf(m) })
 }
