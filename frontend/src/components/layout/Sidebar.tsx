@@ -1,7 +1,8 @@
-import { Building, ChevronDown, ChevronsLeft } from 'lucide-react'
+import { ChevronDown, ChevronsLeft } from 'lucide-react'
 import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { NavLink, useLocation } from 'react-router-dom'
+import { HubLogo } from '@/components/HubLogo'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -83,9 +84,7 @@ export function Sidebar() {
       )}
     >
       <div className={cn('flex h-14 items-center gap-2 border-b px-4', collapsed && 'justify-center px-0')}>
-        <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-          <Building className="size-4" />
-        </div>
+        <HubLogo />
         {!collapsed && <span className="truncate font-semibold">{org?.org_name || t('app.name')}</span>}
       </div>
 

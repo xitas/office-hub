@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <title>Office Hub</title>
+  <!-- Small-size variant of hub.svg (16 px): no links, slightly larger dots so all five stay visible. -->
+  <rect width="16" height="16" rx="3.5" fill="#105bbe"/>
+  <g fill="#ffffff">
+    <circle cx="8" cy="8" r="2.6"/>
+    <circle cx="3.9" cy="3.9" r="1.6"/>
+    <circle cx="12.1" cy="3.9" r="1.6"/>
+    <circle cx="3.9" cy="12.1" r="1.6"/>
+    <circle cx="12.1" cy="12.1" r="1.6"/>
+  </g>
+</svg>

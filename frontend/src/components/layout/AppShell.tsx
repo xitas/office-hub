@@ -1,6 +1,6 @@
-import { Building } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Outlet } from 'react-router-dom'
+import { HubLogo } from '@/components/HubLogo'
 import { useOrgSettings } from '@/lib/format'
 import { useApplyUserPreferences } from '@/lib/preferences'
 import { useRealtime } from '@/lib/ws'
@@ -25,9 +25,7 @@ export function AppShell() {
         <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b bg-chrome/95 px-4 backdrop-blur md:px-6">
           {/* Mobile brand (sidebar is hidden on small screens) */}
           <div className="flex min-w-0 items-center gap-2 md:hidden">
-            <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <Building className="size-4" />
-            </div>
+            <HubLogo />
             <span className="truncate font-semibold">{org?.org_name || t('app.name')}</span>
           </div>
           <div className="flex flex-1 items-center justify-end gap-1 md:justify-between md:gap-3">
