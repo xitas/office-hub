@@ -52,7 +52,7 @@ mdurl==0.1.2
 msgpack==1.2.4
 openpyxl==3.1.5
 packageurl-python==0.17.6
-packaging==26.4
+packaging==26.3
 pillow==13.0.0
 pip-requirements-parser==32.0.1
 pip_api==0.0.35
