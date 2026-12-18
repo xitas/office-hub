@@ -26,6 +26,10 @@ updates:
       # limits decide anyway (Celery pins python-dateutil, for example). The CI pip-audit still flags advisories.
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      # kombu 5.7.0 (Celery's messaging library) pins packaging==26.3 for its redis extra, so a newer
+      # packaging can't be installed. Remove this once a kombu release allows it.
+      - dependency-name: "packaging"
+        versions: [">26.3"]
     groups:
       backend-security:
         applies-to: security-updates

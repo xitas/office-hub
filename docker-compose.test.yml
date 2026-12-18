@@ -52,6 +52,7 @@ services:
       - -c
       - >-
         pip install -q -r requirements-dev.txt -c requirements-lock.txt &&
+        python ../scripts/check_lock.py requirements-lock.txt &&
         python manage.py makemigrations --check --dry-run --settings=config.settings.test &&
         pytest --create-db -rs -p no:cacheprovider "$$@"
       - tests
