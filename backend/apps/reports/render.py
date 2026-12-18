@@ -209,7 +209,7 @@ def _paragraph(pdf: _PDF, text: str, size: float, style: str = ""):
 def render_pdf(doc: Document) -> bytes:
     pdf = _PDF(doc.rtl)
     pdf.set_title(doc.title)
-    pdf.set_creator("Office CRM")
+    pdf.set_creator("Office Hub")
     pdf.add_page()
     _paragraph(pdf, doc.title, 15, "B")
     for line in doc.lines:
@@ -270,7 +270,7 @@ def _put(ws, row, col, value, kind="text", **style):
 def render_xlsx(doc: Document) -> bytes:
     wb = Workbook()
     wb.remove(wb.active)
-    wb.properties.creator = "Office CRM"
+    wb.properties.creator = "Office Hub"
     wb.properties.title = doc.title
     used: set = set()
     header_fill = PatternFill("solid", fgColor="EBEEF2")

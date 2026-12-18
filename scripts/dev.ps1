@@ -70,10 +70,10 @@ function Start-Window($title, $dir, $command) {
     $script = "`$Host.UI.RawUI.WindowTitle = '$title'; Set-Location '$dir'; $command"
     Start-Process powershell -ArgumentList '-NoExit', '-NoProfile', '-Command', $script | Out-Null
 }
-Start-Window 'CRM: Django' $backend "& '$python' manage.py runserver 127.0.0.1:8000"
-Start-Window 'CRM: Celery worker' $backend "& '$celery' -A config worker --pool=solo -l info"
-Start-Window 'CRM: Celery beat' $backend "& '$celery' -A config beat -l info"
-Start-Window 'CRM: Frontend' $frontend 'npm run dev'
+Start-Window 'Office Hub: Django' $backend "& '$python' manage.py runserver 127.0.0.1:8000"
+Start-Window 'Office Hub: Celery worker' $backend "& '$celery' -A config worker --pool=solo -l info"
+Start-Window 'Office Hub: Celery beat' $backend "& '$celery' -A config beat -l info"
+Start-Window 'Office Hub: Frontend' $frontend 'npm run dev'
 
 Write-Host ''
 Write-Host 'Started. Open http://localhost:5173  (admin@office.test / Demo@12345 with demo data)' -ForegroundColor Green

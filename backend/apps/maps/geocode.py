@@ -74,7 +74,7 @@ def _wait_for_slot():
 
 
 def user_agent() -> str:
-    return f"OfficeCRM/1.0 (address search for an office CRM; contact: {settings.NOMINATIM_CONTACT_EMAIL.strip()})"
+    return f"OfficeHub/1.0 (address search for an office CRM; contact: {settings.NOMINATIM_CONTACT_EMAIL.strip()})"
 
 
 def _fetch(query: str, language: str) -> list[dict]:

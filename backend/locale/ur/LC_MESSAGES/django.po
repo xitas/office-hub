@@ -2,7 +2,7 @@
 # Edit this file, then run: python manage.py compile_translations
 msgid ""
 msgstr ""
-"Project-Id-Version: office-crm\n"
+"Project-Id-Version: office-hub\n"
 "Language: ur\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -36,8 +36,8 @@ msgstr "پاس ورڈ غلط ہے۔"
 msgid "Two-factor authentication is not enabled."
 msgstr "دو مرحلہ تصدیق فعال نہیں ہے۔"
 
-msgid "Reset your Office CRM password"
-msgstr "اپنا آفس سی آر ایم پاس ورڈ ری سیٹ کریں"
+msgid "Reset your Office Hub password"
+msgstr "اپنا آفس ہب پاس ورڈ ری سیٹ کریں"
 
 msgid ""
 "Hello %(name)s,\n"
@@ -635,11 +635,11 @@ msgstr "نئی کمپنی “%(name)s” بنائی جائے گی۔"
 msgid "Updates %(name)s."
 msgstr "%(name)s کو اپ ڈیٹ کرے گا۔"
 
-msgid "Already in the CRM as %(name)s."
-msgstr "پہلے سے CRM میں بطور %(name)s موجود ہے۔"
+msgid "Already in Office Hub as %(name)s."
+msgstr "پہلے سے آفس ہب میں بطور %(name)s موجود ہے۔"
 
-msgid "Already in the CRM, assigned to someone else."
-msgstr "پہلے سے CRM میں موجود ہے، کسی اور کے ذمے۔"
+msgid "Already in Office Hub, assigned to someone else."
+msgstr "پہلے سے آفس ہب میں موجود ہے، کسی اور کے ذمے۔"
 
 msgid "Company name is required."
 msgstr "کمپنی کا نام ضروری ہے۔"
@@ -698,8 +698,8 @@ msgstr "یہ خانے بھرے گا: %(fields)s۔"
 msgid "Adds tags: %(tags)s."
 msgstr "یہ ٹیگز شامل کرے گا: %(tags)s۔"
 
-msgid "Already in the CRM as %(name)s, with nothing new to add."
-msgstr "پہلے سے CRM میں بطور %(name)s موجود ہے، شامل کرنے کو کچھ نیا نہیں۔"
+msgid "Already in Office Hub as %(name)s, with nothing new to add."
+msgstr "پہلے سے آفس ہب میں بطور %(name)s موجود ہے، شامل کرنے کو کچھ نیا نہیں۔"
 
 msgid "%(field)s: %(text)s"
 msgstr "%(field)s: %(text)s"
@@ -1044,8 +1044,8 @@ msgstr "آپ کے پاس %(name)s کے نہ پڑھے گئے پیغامات ہی�
 msgid "…and %(n)s more"
 msgstr "…اور %(n)s مزید"
 
-msgid "Reply in the CRM: %(link)s"
-msgstr "CRM میں جواب دیں: %(link)s"
+msgid "Reply in Office Hub: %(link)s"
+msgstr "آفس ہب میں جواب دیں: %(link)s"
 
 msgid "You get this email because direct-message emails are on in your notification settings."
 msgstr "آپ کو یہ ای میل اس لیے ملی کیونکہ اطلاعات کی ترتیبات میں براہِ راست پیغامات کی ای میل آن ہے۔"
@@ -1377,8 +1377,8 @@ msgstr "منسلک فائلیں: %(files)s"
 msgid "Shown on the board until %(date)s."
 msgstr "بورڈ پر %(date)s تک دکھایا جائے گا۔"
 
-msgid "Read it in the CRM: %(link)s"
-msgstr "CRM میں پڑھیں: %(link)s"
+msgid "Read it in Office Hub: %(link)s"
+msgstr "آفس ہب میں پڑھیں: %(link)s"
 
 msgid "You get this email because announcement emails are on in your notification settings."
 msgstr "آپ کو یہ ای میل اس لیے ملی کیونکہ آپ کی اطلاع کی ترتیبات میں اعلانات کی ای میل آن ہے۔"

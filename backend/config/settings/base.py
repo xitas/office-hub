@@ -188,8 +188,8 @@ REFRESH_COOKIE_SECURE = not DEBUG
 OTP_TOKEN_MAX_AGE = 300  # seconds allowed between password step and OTP step
 
 SPECTACULAR_SETTINGS = {
-    "TITLE": "Office CRM API",
-    "DESCRIPTION": "REST API for the Office CRM web and mobile clients.",
+    "TITLE": "Office Hub API",
+    "DESCRIPTION": "REST API for the Office Hub web and mobile clients.",
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
     "ENUM_NAME_OVERRIDES": {
@@ -217,4 +217,4 @@ NOMINATIM_CONTACT_EMAIL = env("NOMINATIM_CONTACT_EMAIL", default="")
 # Limit address search to these countries (ISO codes, comma-separated; empty = anywhere).
 NOMINATIM_COUNTRY_CODES = env("NOMINATIM_COUNTRY_CODES", default="pk")
 vars().update(env.email_url("EMAIL_URL", default="consolemail://"))
-DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="Office CRM <noreply@example.com>")
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="Office Hub <noreply@example.com>")
