@@ -42,7 +42,7 @@ class OrganizationSettings(models.Model):
         MONDAY = 1, "Monday"
         SATURDAY = 6, "Saturday"
 
-    org_name = models.CharField(max_length=150, default="Our Office")
+    org_name = models.CharField(max_length=150, default="Office Hub")
     currency = models.CharField(max_length=3, default="PKR")
     date_format = models.CharField(max_length=20, choices=DateFormat.choices, default=DateFormat.DMY)
     timezone = models.CharField(max_length=64, default="Asia/Karachi")

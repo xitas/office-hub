@@ -8,7 +8,7 @@ import type { OrgSettings, TimeFormat } from './types'
 export const ORG_SETTINGS_KEY = ['org-settings'] as const
 
 const DEFAULT_SETTINGS: OrgSettings = {
-  org_name: 'Office CRM',
+  org_name: 'Office Hub',
   currency: 'PKR',
   date_format: 'DD/MM/YYYY',
   timezone: 'Asia/Karachi',

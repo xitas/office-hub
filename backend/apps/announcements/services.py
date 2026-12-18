@@ -183,7 +183,7 @@ def render_email(user, announcement) -> tuple[str, str]:
             lines += ["", _("Attached files: %(files)s") % {"files": ", ".join(files)}]
         if announcement.expires_on:
             lines += ["", _("Shown on the board until %(date)s.") % {"date": announcement.expires_on.strftime("%d/%m/%Y")}]
-        lines += ["", _("Read it in the CRM: %(link)s") % {"link": url}, "",
+        lines += ["", _("Read it in Office Hub: %(link)s") % {"link": url}, "",
                   _("You get this email because announcement emails are on in your notification settings.")]
         subject = _("Announcement: %(title)s") % {"title": announcement.title}
     return subject, "\n".join(lines)

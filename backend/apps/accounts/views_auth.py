@@ -273,7 +273,7 @@ class PasswordResetRequestView(PublicAuthView):
             link = f"{settings.FRONTEND_URL}/reset-password?uid={uid}&token={token}"
             with translation.override(user.language):
                 queue_email(
-                    _("Reset your Office CRM password"),
+                    _("Reset your Office Hub password"),
                     _(
                         "Hello %(name)s,\n\nUse this link to set a new password:\n%(link)s\n\n"
                         "If you did not request this, you can ignore this email."

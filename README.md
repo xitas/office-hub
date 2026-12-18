@@ -1,4 +1,4 @@
-# Office CRM
+# Office Hub
 
 **Clients, tasks, team chat, bookings and field work for a small office, in one app, in English and Urdu.**
 
@@ -9,7 +9,7 @@
 ![Django 5.2](https://img.shields.io/badge/Django-5.2_LTS-092E20?logo=django&logoColor=white)
 ![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 
-A CRM for small-to-mid-sized offices, built with a Django REST API and a React frontend. The feature roadmap and progress tracker are in [PLAN.md](PLAN.md).
+Office Hub is a CRM for small-to-mid-sized offices, built with a Django REST API and a React frontend. The feature roadmap and progress tracker are in [PLAN.md](PLAN.md).
 
 ## Contents
 

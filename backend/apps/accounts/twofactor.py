@@ -17,7 +17,7 @@ def new_secret() -> str:
 
 def provisioning_qr(user) -> tuple[str, str]:
     """Returns (otpauth URI, PNG data URI) for authenticator apps."""
-    issuer = OrganizationSettings.get_solo().org_name or "Office CRM"
+    issuer = OrganizationSettings.get_solo().org_name or "Office Hub"
     uri = pyotp.TOTP(user.totp_secret).provisioning_uri(name=user.email, issuer_name=issuer)
     buf = io.BytesIO()
     qrcode.make(uri).save(buf, format="PNG")

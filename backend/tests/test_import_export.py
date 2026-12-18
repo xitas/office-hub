@@ -332,7 +332,7 @@ def test_duplicates_skip(client_for, people, existing):
     result = import_rows(client_for(people["staff"]), DUP_ROWS, duplicates="skip")
     assert (result["created"], result["updated"], result["skipped"], result["failed"]) == (1, 0, 3, 0)
     reasons = [i["reason"] for i in result["issues"]]
-    assert reasons[0] == "Already in the CRM as Ali Old." and reasons[2] == "Already in the CRM, assigned to someone else."
+    assert reasons[0] == "Already in Office Hub as Ali Old." and reasons[2] == "Already in Office Hub, assigned to someone else."
     assert "Hidden" not in " ".join(reasons)
     assert Contact.objects.count() == 3
 
@@ -355,7 +355,7 @@ def test_duplicates_update_only_fills_empty_fields(client_for, people, existing)
     assert sorted(mine.tags.values_list("name", flat=True), key=str.casefold) == ["imported", "Old tag"]
     assert not ContactStatusChange.objects.filter(contact=mine, to_status="won").exists()
     reasons = [i["reason"] for i in result["issues"]]
-    assert reasons[0] == "Already in the CRM as Ali Old, with nothing new to add."
+    assert reasons[0] == "Already in Office Hub as Ali Old, with nothing new to add."
     existing["hidden"].refresh_from_db()
     assert existing["hidden"].job_title == ""  # never touched
     assert not TimelineEntry.objects.filter(kind="imported", contact=mine).exists()

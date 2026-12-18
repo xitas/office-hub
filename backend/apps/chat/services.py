@@ -443,7 +443,7 @@ def render_dm_email(user, conversation, messages) -> tuple[str, str]:
             lines.append(f"  {clock(m.created_at)}  {who}{preview_text(m)}")
         if len(messages) > 10:
             lines.append("  " + _("…and %(n)s more") % {"n": len(messages) - 10})
-        lines += ["", _("Reply in the CRM: %(link)s") % {"link": link}, "",
+        lines += ["", _("Reply in Office Hub: %(link)s") % {"link": link}, "",
                   _("You get this email because direct-message emails are on in your notification settings.") if direct
                   else _("You get this email because mention emails are on in your notification settings.")]
         subject = (_("Unread messages from %(name)s") % {"name": sender}) if direct else (
