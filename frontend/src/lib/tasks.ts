@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { api } from './api'
 import { useMe } from './auth'
 import { useUserOptions } from './queries'
+import type { TFunction } from 'i18next'
 
 export const TASK_STATUSES = ['todo', 'in_progress', 'review', 'done'] as const
 export type TaskStatus = (typeof TASK_STATUSES)[number]
@@ -273,7 +274,7 @@ export function weekdayName(i: number, locale: string, style: 'long' | 'short' =
 /** The rule in plain words, e.g. "Every Monday and Thursday" or "Monthly on the last Friday, until 31/12/2026". */
 export function describeRule(
   rule: RecurrenceInput,
-  t: (key: string, options?: Record<string, unknown>) => string,
+  t: TFunction,
   locale: string,
   formatDate: (iso: string) => string,
 ) {

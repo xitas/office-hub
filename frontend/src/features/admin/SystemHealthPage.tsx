@@ -8,6 +8,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { api } from '@/lib/api'
 import { cn } from '@/lib/utils'
+import type { TFunction } from 'i18next'
 
 type Check = { ok: boolean | null; [key: string]: unknown }
 interface HealthReport {
@@ -29,7 +30,7 @@ function StatusIcon({ ok }: { ok: boolean | null }) {
   return <CircleSlash className="size-5 text-muted-foreground" />
 }
 
-function detail(key: string, check: Check, t: (k: string, o?: Record<string, unknown>) => string): string {
+function detail(key: string, check: Check, t: TFunction): string {
   if (check.error) return t('admin.system.error', { error: String(check.error) })
   switch (key) {
     case 'database':

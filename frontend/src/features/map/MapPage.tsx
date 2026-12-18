@@ -16,6 +16,7 @@ import { toNumber, useMapData, type MapData, type MapMarker, type MapRecord, typ
 import { cn } from '@/lib/utils'
 import { ERRAND_TONE } from '@/lib/errands'
 import { useVisitPeople, VISIT_TONE } from '@/lib/visits'
+import type { TFunction } from 'i18next'
 
 type Range = 'today' | 'week'
 type LayerKey = 'visits' | 'checks' | 'errands' | 'contacts' | 'companies' | 'vendors'
@@ -122,7 +123,7 @@ const LEGEND: Record<LayerKey, string> = {
   vendors: 'bg-orange-600',
 }
 
-function buildMarkers(data: MapData, layers: Record<LayerKey, boolean>, t: (k: string, o?: Record<string, unknown>) => string, time: (v: string) => string) {
+function buildMarkers(data: MapData, layers: Record<LayerKey, boolean>, t: TFunction, time: (v: string) => string) {
   const out: MapMarker[] = []
   for (const v of data.visits) {
     const lat = toNumber(v.latitude)
