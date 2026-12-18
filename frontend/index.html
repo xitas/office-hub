@@ -2,12 +2,18 @@
 <html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
+    <!-- Icons: generated from src/assets/brand/ by `npm run icons`. -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#ffffff" />
+    <!-- Browser bar colour: the top bar's --chrome in light and dark. -->
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
     <!-- Map tiles: OpenStreetMap asks for the Referer (never no-referrer). -->
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>Office CRM</title>
+    <title>Office Hub</title>
     <script src="/theme-init.js"></script>
   </head>
   <body>

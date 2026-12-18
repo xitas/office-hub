@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Office Hub</title>
+  <!-- Master icon "Hub". Colours: the primary theme colour (light theme) and a 60% white tint of it for the links.
+       Edit here, then run `npm run icons` in frontend/ to regenerate every size. -->
+  <rect id="bg" width="512" height="512" rx="112" fill="#105bbe"/>
+  <g id="symbol">
+    <g stroke="#9fbde5" stroke-width="24" stroke-linecap="round">
+      <line x1="256" y1="256" x2="140" y2="140"/>
+      <line x1="256" y1="256" x2="372" y2="140"/>
+      <line x1="256" y1="256" x2="140" y2="372"/>
+      <line x1="256" y1="256" x2="372" y2="372"/>
+    </g>
+    <g fill="#ffffff">
+      <circle cx="256" cy="256" r="76"/>
+      <circle cx="140" cy="140" r="44"/>
+      <circle cx="372" cy="140" r="44"/>
+      <circle cx="140" cy="372" r="44"/>
+      <circle cx="372" cy="372" r="44"/>
+    </g>
+  </g>
+</svg>

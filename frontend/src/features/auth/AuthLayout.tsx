@@ -1,4 +1,5 @@
-import { Building, Languages } from 'lucide-react'
+import { Languages } from 'lucide-react'
+import { HubLogo } from '@/components/HubLogo'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
@@ -19,9 +20,7 @@ export function AuthLayout({ title, subtitle, children }: { title: string; subti
       <div className="flex flex-1 items-start justify-center px-4 pb-16 sm:items-center">
         <div className="w-full max-w-sm">
           <div className="mb-6 flex items-center justify-center gap-2">
-            <div className="flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-              <Building className="size-5" />
-            </div>
+            <HubLogo className="size-10" />
             <span className="text-xl font-semibold">{t('app.name')}</span>
           </div>
           <Card>
