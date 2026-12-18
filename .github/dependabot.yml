@@ -21,8 +21,10 @@ updates:
     commit-message:
       prefix: "chore(deps)"
     ignore:
-      # Django 5.2 is the LTS release we run; moving to 6.x is a planned upgrade, not a routine one.
-      - dependency-name: "django"
+      # No major updates for any backend package. Majors are planned upgrades (e.g. Django 5.2 LTS -> 6.x),
+      # and the lock needs a full re-resolve for them; for packages we don't import, the parent package's
+      # limits decide anyway (Celery pins python-dateutil, for example). The CI pip-audit still flags advisories.
+      - dependency-name: "*"
         update-types: ["version-update:semver-major"]
     groups:
       backend-security:
