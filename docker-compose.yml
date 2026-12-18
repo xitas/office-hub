@@ -7,7 +7,7 @@ name: office-crm
 
 services:
   redis:
-    image: redis:7.4-alpine
+    image: redis:8.12-alpine
     # Append-only file so queued Celery jobs and schedules survive a restart.
     command: ["redis-server", "--appendonly", "yes", "--save", "60", "1000"]
     ports:
