@@ -11,7 +11,7 @@ name: office-crm-test
 
 services:
   postgres:
-    image: postgres:17
+    image: postgres:19
     environment:
       POSTGRES_USER: crm
       POSTGRES_PASSWORD: crm
